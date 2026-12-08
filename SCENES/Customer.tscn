@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://bpsq4cplyatas"]
+
+[ext_resource type="Script" path="res://SCRIPTS/Customer.gd" id="1_it2qj"]
+[ext_resource type="SpriteFrames" uid="uid://cq8nmm52v2kyk" path="res://ANIM/professor_sprite_frames.tres" id="2_csbri"]
+[ext_resource type="Texture2D" uid="uid://cx6lapa31scpf" path="res://ASSETS/ORDER/NUBE_DRINK.png" id="2_k3073"]
+[ext_resource type="Texture2D" uid="uid://b4p3jtwpv4exw" path="res://ASSETS/ORDER/NUBE_POLLO.png" id="2_scx0b"]
+[ext_resource type="SpriteFrames" uid="uid://duy1vtpglatp8" path="res://ANIM/customer_sprite_frames.tres" id="4_xwyrg"]
+[ext_resource type="Texture2D" uid="uid://bwyq2fnm7uioj" path="res://ASSETS/ORDER/URGENCY.png" id="5_6higu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heg4e"]
+size = Vector2(133, 181)
+
+[node name="Customer" type="Node2D"]
+position = Vector2(-1, -4)
+script = ExtResource("1_it2qj")
+professor_sprite_frames = ExtResource("2_csbri")
+nube_pollo_texture = ExtResource("2_scx0b")
+nube_drink_texture = ExtResource("2_k3073")
+
+[node name="OrderBubble" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(86.1042, -110.5)
+scale = Vector2(0.248698, 0.248698)
+texture = ExtResource("2_k3073")
+
+[node name="BodySprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(3.10422, 161.5)
+sprite_frames = ExtResource("4_xwyrg")
+animation = &"walk"
+
+[node name="UrgencyIcon" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(111.104, -111.5)
+scale = Vector2(0.100911, 0.100911)
+texture = ExtResource("5_6higu")
+
+[node name="PatienceBar" type="ProgressBar" parent="."]
+z_index = 4
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="ClickArea" type="Area2D" parent="."]
+position = Vector2(-3, 166)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(5.5, -129.5)
+shape = SubResource("RectangleShape2D_heg4e")

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://c1xls2ev86l2v"]
+
+[ext_resource type="Script" path="res://SCRIPTS/OrderStation.gd" id="1_derm2"]
+[ext_resource type="Texture2D" uid="uid://c1s4oo5svixtf" path="res://ASSETS/COMIDA/CHICKEN.png" id="2_r62cw"]
+[ext_resource type="Texture2D" uid="uid://rpj5t4ufraov" path="res://ASSETS/COMIDA/DRINK.png" id="3_bopid"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6jtt"]
+radius = 32.0156
+
+[node name="OrderStation" type="Node2D" node_paths=PackedStringArray("item_visual")]
+script = ExtResource("1_derm2")
+food_texture = ExtResource("2_r62cw")
+drink_texture = ExtResource("3_bopid")
+item_visual = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.42109e-14, -2.84217e-14)
+scale = Vector2(0.247396, 0.247396)
+texture = ExtResource("2_r62cw")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_i6jtt")
